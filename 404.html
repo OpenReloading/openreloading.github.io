@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="openreloading-redirect" content="1">
+<title>OpenReloading has moved</title>
+<script>
+  // GitHub Pages sends no HTTP redirects, so this page maps the old path to the new address.
+  (function () {
+    var KEEP_PATH = {
+      ballistics: 'https://rangefoundry.github.io/workbench/',
+      autolever: 'https://rangefoundry.github.io/autolever/',
+      feeder: 'https://rangefoundry.github.io/feeder/',
+      buildguide: 'https://landinhaus.github.io/buildguide/'
+    };
+    var WORKBENCH = 'https://rangefoundry.github.io/workbench/';
+    var ORG = 'https://github.com/RangeFoundry';
+
+    // OpenBallistics used hash routes (#/c/<key>, #/bullets, ...); its cartridge keys are the Workbench ids with _ for -.
+    function openBallistics(hash) {
+      var route = hash.replace(/^#\/?/, '').split('?')[0];
+      if (route.indexOf('c/') === 0) {
+        try {
+          var key = decodeURIComponent(route.slice(2)).replace(/_/g, '-');
+          if (/^[a-z0-9-]+$/i.test(key)) return WORKBENCH + 'cartridges/' + encodeURIComponent(key.toLowerCase()) + '/';
+        } catch (e) { /* a malformed escape falls through to the list */ }
+        return WORKBENCH + 'cartridges/';
+      }
+      if (route === 'new' || route === '') return WORKBENCH + 'cartridges/';
+      if (route === 'designer') return WORKBENCH + 'cartridges/designer/';
+      if (route === 'bullets' || route.indexOf('b/') === 0) return WORKBENCH + 'bullets/';
+      if (route === 'targets/new') return WORKBENCH + 'targets/designer/';
+      if (route.indexOf('targets') === 0) return WORKBENCH + 'targets/';
+      return WORKBENCH;
+    }
+
+    function target(loc) {
+      var parts = loc.pathname.replace(/^\/+/, '').split('/');
+      var first = parts.shift().toLowerCase();
+      if (KEEP_PATH[first]) return KEEP_PATH[first] + parts.join('/') + loc.search + loc.hash;
+      if (first === 'openballistics') return openBallistics(loc.hash);
+      return ORG;
+    }
+
+    var url = target(window.location);
+    window.location.replace(url);
+    document.addEventListener('DOMContentLoaded', function () {
+      var a = document.getElementById('target');
+      a.href = url;
+      a.textContent = url;
+    });
+  })();
+</script>
+<style>
+  :root { color-scheme: light dark; --bg: #fafafa; --fg: #1a1a1a; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #101012; --fg: #e8e8e8; --link: #7cb7ff; } }
+  body { margin: 0; padding: 2rem 1rem; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; }
+  a { color: var(--link); }
+</style>
+</head>
+<body>
+<main>
+  <h1>OpenReloading has moved</h1>
+  <p>OpenReloading is retired. Its projects continue at RangeFoundry and LandinHaus.</p>
+  <p>Continue to <a id="target" href="https://github.com/RangeFoundry">https://github.com/RangeFoundry</a></p>
+  <ul>
+    <li>Ballistics: <a href="https://rangefoundry.github.io/workbench/">RangeFoundry Workbench</a></li>
+    <li>AutoLever: <a href="https://rangefoundry.github.io/autolever/">RangeFoundry AutoLever</a></li>
+    <li>Feeder: <a href="https://rangefoundry.github.io/feeder/">RangeFoundry Feeder</a></li>
+    <li>BuildGuide: <a href="https://landinhaus.github.io/buildguide/">LandinHaus BuildGuide</a></li>
+    <li>OpenBallistics: <a href="https://rangefoundry.github.io/workbench/cartridges/">cartridges in RangeFoundry Workbench</a></li>
+  </ul>
+</main>
+</body>
+</html>
